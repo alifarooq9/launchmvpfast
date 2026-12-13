@@ -1,6 +1,6 @@
 "use server";
 
-import { resend } from "@/server/resend";
+import { sendTransactionalEmail } from "@/server/resend";
 import { siteConfig } from "@/config/site";
 import { siteUrls } from "@/config/urls";
 import { z } from "zod";
@@ -31,8 +31,8 @@ export async function sendOrgInviteEmail({
     }
 
     try {
-        //send email to user via resend
-        await resend.emails.send({
+        // send email to user via configured provider (Resend default, or Sequenzy)
+        await sendTransactionalEmail({
             from: siteConfig.noReplyEmail,
             to: email,
             subject: `You have been Inited to a Team | ${siteConfig.name}`,
